@@ -12,6 +12,10 @@ ffmpeg build with the `libx264` encoder. Sampling uses the source duration and
 resolution recorded in [the source descriptions](manifest/source_videos_description.csv).
 `ffprobe` measures encoded frame sizes for the temporal-complexity filter.
 
+The source descriptions give the video title, channel name and ID, search term used,
+format, resolution, FPS, duration (in seconds), and URL for each source video. "Format"
+is a YouTube-specific tag that indicates encode information for the source video.
+
 Run commands from `src/`. The examples use [uv](https://docs.astral.sh/uv/);
 `python` can also run the scripts directly in an appropriate Python environment.
 Manifest locations are resolved relative to the scripts, independently of the
