@@ -2,3 +2,134 @@
 
 ![OLiV logo](assets/oliv_logo.png)
 
+OLiV is a dataset of 7,887 source videos. This repository provides tools to verify
+those videos, recreate the original 47,026 training clips sampled from them, and
+sample a new set of training clips using the sampling scheme developed for OLiV.
+
+We use Python 3.10 or later. The Python scripts use only the standard library.
+Clip extraction requires `ffmpeg`; fresh sampling also requires `ffprobe` and an
+ffmpeg build with the `libx264` encoder. Sampling uses the source duration and
+resolution recorded in [the source descriptions](manifest/source_videos_description.csv).
+`ffprobe` measures encoded frame sizes for the temporal-complexity filter.
+
+Run commands from `src/`. The examples use [uv](https://docs.astral.sh/uv/);
+`python` can also run the scripts directly in an appropriate Python environment.
+Manifest locations are resolved relative to the scripts, independently of the
+working directory.
+
+```bash
+cd src
+```
+
+Make sure to arrange source files in one directory with names `<ID>.mp4`, where `<ID>`
+is the 11-character YouTube ID. For example:
+
+```text
+sources/
+  B5OHf79xu4I.mp4
+  B5xddZgl008.mp4
+  ...
+```
+
+All three scripts reject MP4 files unless they are named exactly `<ID>.mp4` for an
+OLiV video ID listed in the source manifests. Full runs require all 7,887 sources.
+For a small test, provide one source and pass `--test VIDEO_ID`; other OLiV sources
+may be absent in this mode. Non-OLiV MP4s are rejected in test mode too.
+
+## Verifying source videos
+
+`src/verify_source_videos.py` streams SHA-256 hashes and compares them with
+[the source checksum manifest](manifest/source_video_checksums.csv). A full run
+checks every required source, reports all missing, unreadable, or mismatched files,
+and exits with a nonzero status if any fail. Unexpected MP4s stop the run before
+any checksums are calculated.
+
+```bash
+uv run python verify_source_videos.py /path/to/sources
+uv run python verify_source_videos.py /path/to/sources --test B5OHf79xu4I
+```
+
+`--test VIDEO_ID` calculates and verifies that specific source's checksum. IDs beginning with `-`
+can be supplied as `--test=-abcdefghij` in all three scripts.
+
+## Recreating the original clips
+
+After verifying sources, run:
+
+```bash
+uv run python recreate_clips.py /path/to/sources /path/to/oliv-clips
+uv run python recreate_clips.py /path/to/sources /path/to/test-clips --test B5OHf79xu4I
+```
+
+[The command document](manifest/clip_commands.txt) records the original training
+clips' extraction commands, with input and output directories replaced by
+`{source_dir}` and `{target_dir}` placeholders. The script resolves these using
+the paths you supply. It does not recalculate temporal complexity because the
+document already identifies the clips retained by that filter.
+
+Here is an example command used in clip extraction:
+
+```text
+ffmpeg -y -hide_banner -nostats -loglevel error -i '{source_dir}/B5OHf79xu4I.mp4' -ss 11.0 -t 5 -pix_fmt yuv420p -f yuv4mpegpipe -vf scale=960:540:flags=lanczos,crop=960:540:0:0 '{target_dir}/clip1_B5OHf79xu4I.y4m'
+```
+
+## Sampling a new training clip dataset
+
+`src/sample_training_clips.py` samples a new set of training clips from the OLiV
+source videos. Use a separate output directory from the recreated clips because
+the naming convention is the same.
+
+```bash
+uv run python sample_training_clips.py /path/to/sources /path/to/new-clips
+uv run python sample_training_clips.py /path/to/sources /path/to/test-new-clips --test B5OHf79xu4I
+uv run python sample_training_clips.py /path/to/sources /path/to/new-clips --seed 42
+```
+
+The default seed is 0. Each source has its own random sequence derived from the
+seed and its video ID, so sampling choices are independent of directory order and
+are the same in test mode and a full run. To recreate the original training clip
+selection, use `recreate_clips.py`.
+
+The sampling scheme is:
+
+1. For source duration `d` in seconds, use `floor(d / 5)` candidates when `d <= 25`,
+   `int(5 + 10 / 575 * (d - 25))` when `25 < d <= 600`, and 15 when `d > 600`.
+   Sources shorter than five seconds produce no candidates. There is no start or
+   end cutoff.
+2. Divide the duration into that many equal sections. In each section, choose an
+   integer offset uniformly from `0` through `int(section_duration) - 5`, inclusive.
+   Extract five seconds from `section_start + offset`.
+3. Transpose portrait sources with `transpose=0`. With equal probability, resize
+   to cover either 960×540 or 1080×1080, preserving aspect ratio and rounding scaled
+   lengths up to an even integer after truncation. Center crop to 960×540 with
+   Lanczos scaling, and output 8-bit `yuv420p` Y4M.
+4. Measure temporal complexity using two temporary x264 encodes at CRF 28, with
+   `scenecut=0:bframes=0` and GOP settings `-g 1` and `-g -1`. Exclude the first
+   frame and average the per-frame ratio of the second encode's frame size to the
+   first encode's frame size. Reject clips below 0.075 without drawing replacements.
+   This step requires CPU time and temporary disk space.
+
+Both generation scripts produce raw ffmpeg Y4Ms without custom metadata
+injection. The checksum manifest applies to the source MP4 files.
+
+Both generation scripts support `--dry-run` to print extraction commands and
+`--overwrite` to replace existing clips. Without `--overwrite`, any conflicting
+output name stops the run before extraction. Outputs are staged and moved into
+place after successful extraction (and, for sampling, acceptance). When sampling
+with `--overwrite`, a newly rejected candidate removes an existing clip with that
+name. Extraction failures stop the run; rerun into a fresh target or explicitly
+use `--overwrite` after resolving the error. Existing clips are not silently
+skipped, and successful earlier outputs remain available after an error.
+
+Use `--ffmpeg /path/to/ffmpeg` and, for sampling,
+`--ffprobe /path/to/ffprobe` to select executables. These options accept a single
+executable path, not a shell command. If your installation requires a container,
+provide executable wrapper scripts that invoke the container and forward all
+arguments with `"$@"`.
+
+Run the automated checks from `src/`:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
