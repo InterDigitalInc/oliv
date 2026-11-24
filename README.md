@@ -1,5 +1,3 @@
-# OLiV
-
 ![OLiV logo](assets/oliv_logo.png)
 
 OLiV is a dataset of 7,887 source videos. This repository provides tools to verify
