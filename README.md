@@ -1,8 +1,13 @@
 ![OLiV logo](assets/oliv_logo.png)
 
+This repository accompanies the OLiV paper ([PLACEHOLDER]).
+
 OLiV is a dataset of 7,887 source videos. This repository provides tools to verify
 those videos, recreate the original 47,026 training clips sampled from them, and
 sample a new set of training clips using the sampling scheme developed for OLiV.
+
+See [Dataset examples and complexity](#dataset-examples-and-complexity) for the
+contact sheet and MSU complexity scatter plot from the paper.
 
 We use Python 3.10 or later. The MP4 verification, extraction and sampling scripts use only the standard library.
 Clip extraction requires `ffmpeg`; fresh sampling also requires `ffprobe` and an
@@ -53,6 +58,18 @@ uv run python verify_source_videos.py /path/to/sources --test B5OHf79xu4I
 
 `--test VIDEO_ID` calculates and verifies that specific source's checksum. IDs beginning with `-`
 can be supplied as `--test=-abcdefghij` in all three scripts.
+
+## Reporting unavailable sources or license changes
+
+If a listed YouTube video is unavailable or is no longer compatible with this dataset (e.g. the license changed to be more restrictive), open a GitHub issue on this repo.
+Note the 11-character video ID, which follows from the corresponding YouTube URL
+`https://www.youtube.com/watch?v=<ID>`.
+
+If the video ID already has an issue, add your observation there.
+
+If there is no reported issue, then include the video ID, the URL from the source manifest, the date
+you checked it, and what YouTube showed (screenshot or otherwise). For a license change, include the
+license label or notice you saw.
 
 ## Recreating the original clips
 
@@ -162,3 +179,28 @@ Run the automated checks from `src/`:
 uv run python -m unittest discover -s tests -v
 ```
 
+## Dataset examples and complexity
+
+The contact sheet shows representative OLiV frames. Spatial coding complexity
+increases from left to right, and temporal coding complexity increases from
+bottom to top.
+
+![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
+
+The MSU complexity scatter plot compares spatial and temporal coding complexity
+for OLiV, Vimeo90K triplets, and OpenVidHD.
+
+![MSU spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)
+
+## How to cite
+
+If you use OLiV in your research, please use the following citation.
+
+```bibtex
+@misc{oliv,
+  author = {Abbasi, Bilal and Caton, Evan and Bancroft, Robbie},
+  title  = {{OLiV}: Open License Video Dataset},
+  url    = {https://github.com/InterDigitalInc/oliv},
+  note   = {Dataset manifests and processing tools}
+}
+```
