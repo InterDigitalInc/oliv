@@ -180,8 +180,7 @@ for OLiV, Vimeo90K triplets, and OpenVidHD.
 
 ## How to cite
 
-If you use OLiV in your research, please cite this repository for now. We will
-update this citation after the paper is submitted.
+If you use OLiV in your research, please use the following citation.
 
 ```bibtex
 @misc{oliv,
