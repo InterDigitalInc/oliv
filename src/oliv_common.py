@@ -6,12 +6,46 @@ import re
 import shlex
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 
 MANIFEST_DIR = Path(__file__).resolve().parent.parent / "manifest"
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 FFMPEG_OPTIONS = ["-y", "-hide_banner", "-nostats", "-loglevel", "error"]
+
+
+@dataclass(frozen=True)
+class Clip:
+    video_id: str
+    name: str
+    start: str
+    duration: str
+    video_filter: str
+
+
+def load_clips(path: Path = MANIFEST_DIR / "clip_commands.txt") -> list[Clip]:
+    clips = []
+    seen = set()
+    with path.open(encoding="utf-8") as source:
+        for line_number, line in enumerate(source, 1):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            tokens = shlex.split(line)
+            # The document is data, never a shell script. Only this command form is accepted.
+            if (len(tokens) != 19 or tokens[:7] != ["ffmpeg", *FFMPEG_OPTIONS, "-i"]
+                    or tokens[8] != "-ss" or tokens[10:17] != ["-t", "5", "-pix_fmt", "yuv420p", "-f", "yuv4mpegpipe", "-vf"]):
+                raise ValueError(f"{path}:{line_number}: unexpected extraction command")
+            match = re.fullmatch(r"\{target_dir\}/(clip[1-9][0-9]*_([A-Za-z0-9_-]{11})\.y4m)", tokens[-1])
+            if not match or tokens[7] != f"{{source_dir}}/{match[2]}.mp4":
+                raise ValueError(f"{path}:{line_number}: invalid source or output name")
+            if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", tokens[9]) or match[1] in seen:
+                raise ValueError(f"{path}:{line_number}: invalid timestamp or duplicate clip")
+            seen.add(match[1])
+            clips.append(Clip(match[2], match[1], tokens[9], tokens[11], tokens[17]))
+    if not clips:
+        raise ValueError(f"{path}: no clip commands")
+    return clips
 
 
 def video_id(value: str) -> str:

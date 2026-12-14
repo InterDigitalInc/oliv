@@ -10,11 +10,12 @@ from unittest.mock import patch
 
 try:
     import recreate_smoliv as smoliv
+    from smoliv_downsample import resize_frame
 except ModuleNotFoundError as error:
     if error.name != "numpy":
         raise
     raise unittest.SkipTest("install the smoliv extra for reconstruction tests") from error
-from recreate_clips import Clip
+from oliv_common import Clip
 
 
 class SmolivTests(unittest.TestCase):
@@ -30,8 +31,14 @@ class SmolivTests(unittest.TestCase):
         ]
         for payload, digest in cases:
             with self.subTest(digest=digest):
-                frame = smoliv.resize_frame(payload)
+                frame = resize_frame(payload)
                 self.assertEqual(hashlib.sha256(frame).hexdigest(), digest)
+
+    def test_header_accepts_reordered_ffmpeg_fields(self):
+        header = (b"YUV4MPEG2 C420jpeg XNEW=ignored H540 F30000:1001 W960 "
+                  b"XYSCSS=420JPEG XCOLORRANGE=FULL\n")
+        self.assertEqual(smoliv.output_header(header),
+                         b"YUV4MPEG2 W480 H256 C420jpeg F30000:1001 XCOLORRANGE=FULL\n")
 
     def test_manifest_and_cli(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -40,7 +47,8 @@ class SmolivTests(unittest.TestCase):
             identifier = "B5OHf79xu4I"
             clip = Clip(identifier, f"clip1_{identifier}.y4m", "0", "5", "")
             source = root / clip.name
-            header = b"YUV4MPEG2 W960 H540 F25:1 Ip A1:1 C420mpeg2 XCOLORRANGE=LIMITED XCODEC=old\n"
+            header = (b"YUV4MPEG2 W960 H540 F25:1 Ip A1:1 C420mpeg2 XCOLORRANGE=LIMITED XYSCSS=420MPEG2 "
+                      b"XCOLOR_PRIMARIES=BT.709 XTRANSFER_CHARACTERISTICS=BT.709 XCODEC=old\n")
             with source.open("wb") as stream:
                 stream.write(header)
                 for i in range(12):
@@ -64,9 +72,9 @@ class SmolivTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "already exist"):
                         smoliv.main()
                 self.assertEqual(len(list(target.iterdir())), 6)
-                first = target / smoliv.output_name(clip.name, 0)
+                first = target / "clip1_B5OHf79xu4I_smoliv_0.y4m"
                 saved = first.read_bytes()
-                expected = b"YUV4MPEG2 W480 H256 F25:1 Ip A1:1 C420mpeg2 XCOLORRANGE=LIMITED XFCVSR_CHROMA_DOWNSAMPLE=2\n"
+                expected = b"YUV4MPEG2 W480 H256 F25:1 Ip A1:1 C420mpeg2 XCOLORRANGE=LIMITED\n"
                 self.assertEqual(saved, expected + b"".join(
                     b"FRAME\n" + bytes([i]) * (480 * 256 * 3 // 2) for i in range(5, 12)))
                 with source.open("rb+") as stream:

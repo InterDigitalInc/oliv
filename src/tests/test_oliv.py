@@ -35,7 +35,7 @@ def run_cli(module, *arguments):
 
 class ManifestTests(unittest.TestCase):
     def test_release_manifests_agree(self):
-        clips = recreate_clips.load_clips()
+        clips = oliv_common.load_clips()
         checksums = oliv_common.read_csv(
             oliv_common.MANIFEST_DIR / "source_video_checksums.csv", {"video_id", "checksum"}
         )
@@ -47,7 +47,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(len({clip.name for clip in clips}), len(clips))
 
     def test_first_published_command(self):
-        clip = recreate_clips.load_clips()[0]
+        clip = oliv_common.load_clips()[0]
         self.assertEqual(clip.video_id, "B5OHf79xu4I")
         self.assertEqual(clip.name, "clip1_B5OHf79xu4I.y4m")
         self.assertEqual(clip.start, "11.0")
