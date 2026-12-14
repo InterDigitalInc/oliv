@@ -4,7 +4,7 @@ OLiV is a dataset of 7,887 source videos. This repository provides tools to veri
 those videos, recreate the original 47,026 training clips sampled from them, and
 sample a new set of training clips using the sampling scheme developed for OLiV.
 
-We use Python 3.10 or later. The Python scripts use only the standard library.
+We use Python 3.10 or later. The MP4 verification, extraction and sampling scripts use only the standard library.
 Clip extraction requires `ffmpeg`; fresh sampling also requires `ffprobe` and an
 ffmpeg build with the `libx264` encoder. Sampling uses the source duration and
 resolution recorded in [the source descriptions](manifest/source_videos_description.csv).
@@ -33,7 +33,7 @@ sources/
   ...
 ```
 
-All three scripts reject MP4 files unless they are named exactly `<ID>.mp4` for an
+The three MP4 tools reject MP4 files unless they are named exactly `<ID>.mp4` for an
 OLiV video ID listed in the source manifests. Full runs require all 7,887 sources.
 For a small test, provide one source and pass `--test VIDEO_ID`; other OLiV sources
 may be absent in this mode. Non-OLiV MP4s are rejected in test mode too.
@@ -128,6 +128,33 @@ Use `--ffmpeg /path/to/ffmpeg` and, for sampling,
 executable path, not a shell command. If your installation requires a container,
 provide executable wrapper scripts that invoke the container and forward all
 arguments with `"$@"`.
+
+## Generating smOLiV
+
+Start with the original 960×540 OLiV training Y4Ms. If you have source MP4s,
+first follow [Recreating the original clips](#recreating-the-original-clips).
+Run from `src/`. The project installs NumPy for the smOLiV downsampler.
+
+```bash
+uv run python recreate_smoliv.py /path/to/oliv-clips /path/to/smoliv
+uv run python recreate_smoliv.py /path/to/test-clips /path/to/test-smoliv --test B5OHf79xu4I
+```
+
+The [saved selections](manifest/smoliv_selections.csv) give six zero-based start
+frames per clip. Each row identifies `clip<clip_index>_<video_id>.y4m`.
+Columns `start_0` and `start_1` hold the original two selections and `start_2` through `start_5` the four
+additional selections. Each output, `<clip_stem>_smoliv_<index>.y4m`, contains
+seven consecutive frames at the source frame rate. A full run produces 282,156
+uncompressed Y4Ms (about 364 GB). Test mode writes all six windows for each
+training clip of the requested video ID. Use `--dry-run` to list windows and
+check input availability and output conflicts. Use `--overwrite` to replace
+existing outputs after staging each complete file.
+
+The generator halves each native Y, U and V plane with antialiased bicubic
+interpolation, rounds ties to even and clamps to 8 bits. It trims eight top
+and six bottom luma rows (four and three for chroma), producing 480×256 YUV420.
+The compact Y4M header retains the source frame rate, interlace mode, pixel aspect
+ratio, chroma type and colour range when present.
 
 Run the automated checks from `src/`:
 
