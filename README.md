@@ -60,17 +60,15 @@ can be supplied as `--test=-abcdefghij` in all three scripts.
 ## Reporting unavailable sources or license changes
 
 If a listed YouTube video is unavailable or its displayed license appears to
-have changed, [open a GitHub issue](https://github.com/InterDigitalInc/oliv/issues/new).
+have changed, open a GitHub issue on this repo.
+Note the 11-character video ID, which follows from the corresponding YouTube URL
+`https://www.youtube.com/watch?v=<ID>`.
+
 If the video ID already has an issue, add your observation there.
 
-Include the 11-character video ID, the URL from the source manifest, the date
-you checked it, and what YouTube showed. For a license change, include the
-license label or notice you saw and set the source aside while you clarify its
-usage terms.
-
-If you are missing a source file, you can still verify and process available
-sources one at a time with `--test VIDEO_ID`. A full rebuild requires all
-listed sources.
+If there is no reported issue, then include the video ID, the URL from the source manifest, the date
+you checked it, and what YouTube showed (screenshot or otherwise). For a license change, include the
+license label or notice you saw.
 
 ## Recreating the original clips
 
