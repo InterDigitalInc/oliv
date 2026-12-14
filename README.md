@@ -1,5 +1,7 @@
 ![OLiV logo](assets/oliv_logo.png)
 
+This repository accompanies the OLiV paper ([PLACEHOLDER]).
+
 OLiV is a dataset of 7,887 source videos. This repository provides tools to verify
 those videos, recreate the original 47,026 training clips sampled from them, and
 sample a new set of training clips using the sampling scheme developed for OLiV.
