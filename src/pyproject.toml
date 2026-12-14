@@ -3,7 +3,4 @@ name = "oliv-tools"
 version = "0.1.0"
 description = "Verify OLiV sources, recreate original training clips, and sample new training clips."
 requires-python = ">=3.10"
-dependencies = []
-
-[project.optional-dependencies]
-smoliv = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24"]

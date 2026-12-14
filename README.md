@@ -133,11 +133,11 @@ arguments with `"$@"`.
 
 Start with the original 960×540 OLiV training Y4Ms. If you have source MP4s,
 first follow [Recreating the original clips](#recreating-the-original-clips).
-Run from `src/` with the `smoliv` extra to install the locked NumPy dependency.
+Run from `src/`. The project installs NumPy for the smOLiV downsampler.
 
 ```bash
-uv run --extra smoliv python recreate_smoliv.py /path/to/oliv-clips /path/to/smoliv
-uv run --extra smoliv python recreate_smoliv.py /path/to/test-clips /path/to/test-smoliv --test B5OHf79xu4I
+uv run python recreate_smoliv.py /path/to/oliv-clips /path/to/smoliv
+uv run python recreate_smoliv.py /path/to/test-clips /path/to/test-smoliv --test B5OHf79xu4I
 ```
 
 The [saved selections](manifest/smoliv_selections.csv) give six zero-based start
@@ -153,11 +153,12 @@ existing outputs after staging each complete file.
 The generator halves each native Y, U and V plane with antialiased bicubic
 interpolation, rounds ties to even and clamps to 8 bits. It trims eight top
 and six bottom luma rows (four and three for chroma), producing 480×256 YUV420.
-Outputs retain available signal metadata and carry `XFCVSR_CHROMA_DOWNSAMPLE=2`.
+The compact Y4M header retains the source frame rate, interlace mode, pixel aspect
+ratio, chroma type and colour range when present.
 
 Run the automated checks from `src/`:
 
 ```bash
-uv run --extra smoliv python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
