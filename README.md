@@ -4,6 +4,9 @@ OLiV is a dataset of 7,887 source videos. This repository provides tools to veri
 those videos, recreate the original 47,026 training clips sampled from them, and
 sample a new set of training clips using the sampling scheme developed for OLiV.
 
+See [Dataset examples and complexity](#dataset-examples-and-complexity) for the
+contact sheet and complexity comparisons from the paper.
+
 We use Python 3.10 or later. The MP4 verification, extraction and sampling scripts use only the standard library.
 Clip extraction requires `ffmpeg`; fresh sampling also requires `ffprobe` and an
 ffmpeg build with the `libx264` encoder. Sampling uses the source duration and
@@ -162,3 +165,22 @@ Run the automated checks from `src/`:
 uv run python -m unittest discover -s tests -v
 ```
 
+## Dataset examples and complexity
+
+The contact sheet shows representative OLiV frames. Spatial coding complexity
+increases from left to right, and temporal coding complexity increases from
+bottom to top.
+
+![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
+
+The plots below compare OLiV, Vimeo90K triplets, and OpenVidHD using MSU coding
+complexity and ITU-T spatial information (SI) and temporal information (TI).
+
+| MSU coding complexity | ITU-T spatial and temporal information |
+| --- | --- |
+| [![Spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)](assets/oliv-msu-complexity.png) | [![Spatial and temporal information for OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-si-ti.png)](assets/oliv-si-ti.png) |
+
+The histograms compare spatial and temporal complexity distributions for OLiV
+and Vimeo90K triplets (top row) and for OLiV and OpenVidHD (bottom row).
+
+![Histograms of spatial and temporal complexity for OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-complexity-histograms.png)
