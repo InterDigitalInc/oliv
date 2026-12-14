@@ -61,8 +61,7 @@ can be supplied as `--test=-abcdefghij` in all three scripts.
 
 ## Reporting unavailable sources or license changes
 
-If a listed YouTube video is unavailable or its displayed license appears to
-have changed, open a GitHub issue on this repo.
+If a listed YouTube video is unavailable or is no longer compatible with this dataset (e.g. the license changed to be more restrictive), open a GitHub issue on this repo.
 Note the 11-character video ID, which follows from the corresponding YouTube URL
 `https://www.youtube.com/watch?v=<ID>`.
 
