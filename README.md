@@ -57,6 +57,21 @@ uv run python verify_source_videos.py /path/to/sources --test B5OHf79xu4I
 `--test VIDEO_ID` calculates and verifies that specific source's checksum. IDs beginning with `-`
 can be supplied as `--test=-abcdefghij` in all three scripts.
 
+## Reporting unavailable sources or license changes
+
+If a listed YouTube video is unavailable or its displayed license appears to
+have changed, [open a GitHub issue](https://github.com/InterDigitalInc/oliv/issues/new).
+If the video ID already has an issue, add your observation there.
+
+Include the 11-character video ID, the URL from the source manifest, the date
+you checked it, and what YouTube showed. For a license change, include the
+license label or notice you saw and set the source aside while you clarify its
+usage terms.
+
+If you are missing a source file, you can still verify and process available
+sources one at a time with `--test VIDEO_ID`. A full rebuild requires all
+listed sources.
+
 ## Recreating the original clips
 
 After verifying sources, run:
