@@ -184,3 +184,17 @@ The histograms compare spatial and temporal complexity distributions for OLiV
 and Vimeo90K triplets (top row) and for OLiV and OpenVidHD (bottom row).
 
 ![Histograms of spatial and temporal complexity for OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-complexity-histograms.png)
+
+## How to cite
+
+If you use OLiV in your research, please cite this repository for now. We will
+update this citation after the paper is submitted.
+
+```bibtex
+@misc{oliv,
+  author = {Abbasi, Bilal and Caton, Evan and Bancroft, Robbie},
+  title  = {{OLiV}: Open License Video Dataset},
+  url    = {https://github.com/InterDigitalInc/oliv},
+  note   = {Dataset manifests and processing tools}
+}
+```
