@@ -9,6 +9,8 @@ the URL and YouTube format ID for each video.
 You can also generate smOLiV from the original clips. It contains six
 seven-frame sequences per clip, downsampled to 480×256.
 
+## Dataset examples and complexity
+
 ![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
 
 Spatial coding complexity increases from left to right in the contact sheet.
@@ -28,6 +30,11 @@ Each link opens the video near the frame shown.
 | Bottom | [`8csEWZ3iAD8`](https://youtube.com/watch?v=8csEWZ3iAD8&t=11s) | [`CoQGl_nhtPc`](https://youtube.com/watch?v=CoQGl_nhtPc&t=90s) | [`clw03TO7df0`](https://youtube.com/watch?v=clw03TO7df0&t=177s) | [`ZeecKkLS0iY`](https://youtube.com/watch?v=ZeecKkLS0iY&t=11s) | [`5-kbizegqWE`](https://youtube.com/watch?v=5-kbizegqWE&t=17s) |
 
 </details>
+
+The MSU complexity scatter plot compares spatial and temporal coding complexity
+for OLiV, Vimeo90K triplets, and OpenVidHD.
+
+![MSU spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)
 
 ## Recreating clips from one video
 
@@ -166,13 +173,6 @@ Run the automated checks from `src/` with
 ```bash
 uv run python -m unittest discover -s tests -v
 ```
-
-## Dataset examples and complexity
-
-The MSU complexity scatter plot compares spatial and temporal coding complexity
-for OLiV, Vimeo90K triplets, and OpenVidHD.
-
-![MSU spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)
 
 ## Reporting unavailable sources or license changes
 
