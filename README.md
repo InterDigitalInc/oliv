@@ -14,9 +14,7 @@ seven-frame sequences per clip, downsampled to 480×256.
 ![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
 
 Spatial coding complexity increases from left to right in the contact sheet.
-Temporal coding complexity increases from bottom to top. The
-[labeled contact sheet (PDF)](assets/oliv-contact-sheet-ids.pdf) gives the
-YouTube ID below each frame.
+Temporal coding complexity increases from bottom to top.
 
 <details>
 <summary>Source videos in contact sheet order</summary>
