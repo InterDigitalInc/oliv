@@ -31,7 +31,7 @@ Each link opens the video near the frame shown.
 
 ## Recreating clips from one video
 
-For a small test, use `B5OHf79xu4I` (“Catastrophes Cat Rescue”). The source
+For a small test, use <https://youtube.com/watch?v=B5OHf79xu4I>. The source
 descriptions list the video under `url` and the original encode under
 `format_id` (137 for this video). Save that MP4 as `B5OHf79xu4I.mp4` in your
 source directory. Verification checks the SHA-256 hash of the file, so even
