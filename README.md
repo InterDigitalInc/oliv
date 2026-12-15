@@ -12,7 +12,22 @@ seven-frame sequences per clip, downsampled to 480×256.
 ![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
 
 Spatial coding complexity increases from left to right in the contact sheet.
-Temporal coding complexity increases from bottom to top.
+Temporal coding complexity increases from bottom to top. The
+[labeled contact sheet (PDF)](assets/oliv-contact-sheet-ids.pdf) gives the
+YouTube ID below each frame.
+
+<details>
+<summary>Source videos in contact sheet order</summary>
+
+Each link opens the video near the frame shown.
+
+| Row | Column 1 | Column 2 | Column 3 | Column 4 | Column 5 |
+| --- | --- | --- | --- | --- | --- |
+| Top | [`EpzUjGhrXtw`](https://youtube.com/watch?v=EpzUjGhrXtw&t=210s) | [`n4zVrzvb4PA`](https://youtube.com/watch?v=n4zVrzvb4PA&t=131s) | [`SgSCoYzQkDA`](https://youtube.com/watch?v=SgSCoYzQkDA&t=43s) | [`fDXFhzdOZMg`](https://youtube.com/watch?v=fDXFhzdOZMg&t=15s) | [`1D6dXSByfXc`](https://youtube.com/watch?v=1D6dXSByfXc&t=1s) |
+| Middle | [`ZuTXdygJJnE`](https://youtube.com/watch?v=ZuTXdygJJnE&t=4s) | [`2yqZa7fDubo`](https://youtube.com/watch?v=2yqZa7fDubo&t=71s) | [`Gn3aS_eBY-c`](https://youtube.com/watch?v=Gn3aS_eBY-c&t=339s) | [`QlTSgHs8BnM`](https://youtube.com/watch?v=QlTSgHs8BnM&t=630s) | [`RGt9xH_DM3M`](https://youtube.com/watch?v=RGt9xH_DM3M&t=73s) |
+| Bottom | [`8csEWZ3iAD8`](https://youtube.com/watch?v=8csEWZ3iAD8&t=11s) | [`CoQGl_nhtPc`](https://youtube.com/watch?v=CoQGl_nhtPc&t=90s) | [`clw03TO7df0`](https://youtube.com/watch?v=clw03TO7df0&t=177s) | [`ZeecKkLS0iY`](https://youtube.com/watch?v=ZeecKkLS0iY&t=11s) | [`5-kbizegqWE`](https://youtube.com/watch?v=5-kbizegqWE&t=17s) |
+
+</details>
 
 ## Recreating clips from one video
 
