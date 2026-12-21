@@ -1,7 +1,6 @@
 import numpy as np
 
-# Downsampler used to generate smOLiV clips. Applies 2x downsampling with an
-# antialiased bicubic filter. Matches the downsampling in PyTorch 2.9.1 with
+# Reference settings for antialiased bicubic downsampling in PyTorch 2.9.1
 # interpolate(..., scale_factor=0.5, mode="bicubic", align_corners=False, antialias=True)
 
 def filter_taps(width: int):
