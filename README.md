@@ -3,7 +3,7 @@
 The Open License Video Dataset (OLiV) contains 47,026 five-second training clips
 sampled from 7,887 YouTube videos. This repository provides the manifests and
 tools to recreate the original clips or sample a new set. You supply the source
-MP4s. The [source descriptions](manifest/source_videos_description.csv) list
+MP4s. The [source descriptions](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/source_videos_description.csv) list
 the URL and YouTube format ID for each video.
 
 You can also generate smOLiV from the original clips. It contains six
@@ -25,7 +25,7 @@ Each link opens the video near the frame shown.
 | --- | --- | --- | --- | --- | --- |
 | Top | [`EpzUjGhrXtw`](https://youtube.com/watch?v=EpzUjGhrXtw&t=210s) | [`n4zVrzvb4PA`](https://youtube.com/watch?v=n4zVrzvb4PA&t=131s) | [`SgSCoYzQkDA`](https://youtube.com/watch?v=SgSCoYzQkDA&t=43s) | [`fDXFhzdOZMg`](https://youtube.com/watch?v=fDXFhzdOZMg&t=15s) | [`1D6dXSByfXc`](https://youtube.com/watch?v=1D6dXSByfXc&t=1s) |
 | Middle | [`ZuTXdygJJnE`](https://youtube.com/watch?v=ZuTXdygJJnE&t=4s) | [`2yqZa7fDubo`](https://youtube.com/watch?v=2yqZa7fDubo&t=71s) | [`Gn3aS_eBY-c`](https://youtube.com/watch?v=Gn3aS_eBY-c&t=339s) | [`QlTSgHs8BnM`](https://youtube.com/watch?v=QlTSgHs8BnM&t=630s) | [`RGt9xH_DM3M`](https://youtube.com/watch?v=RGt9xH_DM3M&t=73s) |
-| Bottom | [`8csEWZ3iAD8`](https://youtube.com/watch?v=8csEWZ3iAD8&t=11s) | [`CoQGl_nhtPc`](https://youtube.com/watch?v=CoQGl_nhtPc&t=90s) | [`clw03TO7df0`](https://youtube.com/watch?v=clw03TO7df0&t=177s) | [`ZeecKkLS0iY`](https://youtube.com/watch?v=ZeecKkLS0iY&t=11s) | [`5-kbizegqWE`](https://youtube.com/watch?v=5-kbizegqWE&t=17s) |
+| Bottom | [`hf-dflSwpHc`](https://youtube.com/watch?v=hf-dflSwpHc&t=5s) | [`CoQGl_nhtPc`](https://youtube.com/watch?v=CoQGl_nhtPc&t=90s) | [`clw03TO7df0`](https://youtube.com/watch?v=clw03TO7df0&t=177s) | [`ZeecKkLS0iY`](https://youtube.com/watch?v=ZeecKkLS0iY&t=11s) | [`5-kbizegqWE`](https://youtube.com/watch?v=5-kbizegqWE&t=17s) |
 
 </details>
 
@@ -69,9 +69,9 @@ uv run python verify_source_videos.py /path/to/sources &&
   uv run python recreate_clips.py /path/to/sources /path/to/oliv-clips
 ```
 
-The verifier compares each file with the [source checksums](manifest/source_video_checksums.csv)
+The verifier compares each file with the [source checksums](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/source_video_checksums.csv)
 and reports missing, unreadable or mismatched files. Once the sources pass,
-`recreate_clips.py` runs the [saved extraction commands](manifest/clip_commands.txt).
+`recreate_clips.py` runs the [saved extraction commands](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/clip_commands.txt).
 These already identify the clips retained by the temporal-complexity filter.
 Use `--dry-run` to print the commands and `--overwrite` to replace existing
 clips. By default, a conflicting filename stops the run before extraction.
@@ -143,7 +143,7 @@ The sampler uses the duration and resolution recorded in the source descriptions
 
 ### smOLiV frame selection and downsampling
 
-The [saved selections](manifest/smoliv_selections.csv) give six zero-based start
+The [saved selections](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/smoliv_selections.csv) give six zero-based start
 frames per clip. Each row identifies `clip<clip_index>_<video_id>.y4m`.
 Columns `start_0` and `start_1` hold the original two selections and `start_2`
 through `start_5` the four additional selections. Each sequence is written to

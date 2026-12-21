@@ -18,6 +18,6 @@ If a listed video is unavailable or its license has changed, search the
 YouTube ID. Add a comment to the existing issue or open a new one if you
 find no match.
 
-Include the video ID, its URL from the [source manifest](manifest/source_videos_description.csv),
+Include the video ID, its URL from the [source manifest](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/source_videos_description.csv),
 the date you checked and what YouTube showed. For a license change, include
 the exact license label or notice you saw.
