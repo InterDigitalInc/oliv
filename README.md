@@ -172,13 +172,27 @@ Run the automated checks from `src/` with
 uv run python -m unittest discover -s tests -v
 ```
 
-## Reporting unavailable sources or license changes
+## Contributing
 
-If a listed YouTube video is unavailable or its license has become more
-restrictive, open a GitHub issue. Include the 11-character video ID, the URL
-from the source manifest, the date you checked it and what YouTube showed.
-For a license change, include the license label or notice you saw. If the
-video ID already has an issue, add your observation there.
+Before starting work, please open a GitHub issue or comment on an existing
+one. Every pull request must link to the corresponding issue.
+See the [contribution guide](CONTRIBUTING.md) for testing and review
+requirements.
+
+## Reporting issues
+
+If a source video is unavailable or its license has changed, search the
+issues for its 11-character YouTube ID. Follow the
+[video reporting instructions](SECURITY.md#unavailable-videos-and-license-changes)
+to update an existing issue or open a new one.
+
+For security vulnerabilities, please use the
+[private reporting process](SECURITY.md#security-vulnerabilities).
+
+## License
+
+The OLiV tools use the [BSD 3-Clause Clear License](LICENSE.txt).
+For each source video, check the license on its YouTube page.
 
 ## How to cite
 
