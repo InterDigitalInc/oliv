@@ -1,37 +1,42 @@
 # Contributing to OLiV
 
-We welcome documentation improvements, bug fixes and tests. Compatibility
-and performance improvements are also welcome when they preserve the output
-for the same inputs and settings.
+## Start with an issue
+
+Every pull request must link to an existing GitHub issue. This includes
+bug fixes, documentation edits and video license corrections.
+
+Before starting work, please
+[search the issues](https://github.com/InterDigitalInc/oliv/issues).
+If someone has already raised the topic, describe your proposed change in
+a comment. Otherwise, open a new issue explaining what you'd like to change
+and why.
+
+For security vulnerabilities, please use the
+[private reporting process](SECURITY.md#security-vulnerabilities) first.
+Coordinate with the maintainers before opening a public issue or pull request.
 
 ## Video licenses and availability
 
 We welcome pull requests to correct outdated or inaccurate license information
 or to propose removing a video whose license appears incompatible with its
-use in OLiV. You can open a pull request without filing an issue first.
+use in OLiV. Please follow the
+[reporting instructions](SECURITY.md#unavailable-videos-and-license-changes)
+when opening or updating the issue. You can also use those instructions to
+report an unavailable video.
 
-Please include the YouTube ID and URL from the
-[source manifest](manifest/source_videos_description.csv), the date you
-checked and the exact license label or notice you saw. Link to any existing
-issue and explain why you're proposing the change.
+## Changes to the tools and dataset
 
-If a video is unavailable or you'd prefer to report a licensing concern
-without submitting a patch, please follow the
-[reporting instructions](SECURITY.md#unavailable-videos-and-license-changes).
+We welcome bug fixes, tests and documentation improvements. Compatibility
+and performance improvements are also welcome when they preserve the output
+for the same inputs and settings.
 
-## When to open an issue first
-
-For new features or other changes to the [manifests](manifest/), sampling,
-preprocessing or smOLiV frame selection, please
-[open an issue](https://github.com/InterDigitalInc/oliv/issues) before
-starting work. Researchers need to be able to recreate the same clips from
-a given release. The maintainers will review any changes that affect the
-generated clips and decide whether they warrant a new dataset version.
+Researchers need to be able to recreate the same clips from a given release.
+For changes to the [manifests](manifest/), sampling, preprocessing or smOLiV
+frame selection, please describe in the issue how the change would affect
+the generated clips. The maintainers will review the impact and decide
+whether a new dataset version is needed.
 
 Adding new videos or alternative datasets is outside the current scope.
-
-For security vulnerabilities, please use the
-[private reporting process](SECURITY.md#security-vulnerabilities).
 
 ## Submitting a pull request
 
@@ -47,10 +52,11 @@ For security vulnerabilities, please use the
    uv run python -m unittest discover -s tests -v
    ```
 
-4. Open a pull request against `main`. Describe the change, link any related
-   issue and summarize your test results. If the change affects generated
-   clips, include the affected clip IDs and explain how the outputs differ.
-   Please leave source videos and generated clips out of the pull request.
+4. Open a pull request against `main` and link to the issue where you
+   proposed the change. Summarize the change and any tests you ran. If the
+   change affects generated clips, include the clip IDs and explain how
+   the outputs differ. Please leave source videos and generated clips out
+   of the pull request.
 
 Only maintainers merge pull requests. Before merging, all checks must pass,
 review conversations must be resolved and at least one
