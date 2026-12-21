@@ -43,7 +43,7 @@ class ManifestTests(unittest.TestCase):
 
 class FrameTests(unittest.TestCase):
     def test_reference_pixels(self):
-        # SHA-256 of native Y/U/V from the frozen half_hr routine on the training PyTorch 2.9.1 CPU build.
+        # Each digest covers the resized Y, U and V planes in that order.
         planes = []
         for height, width in [(540, 960), (270, 480), (270, 480)]:
             planes.append(bytes((x + 3 * y) % 256 for y in range(height) for x in range(width)))
