@@ -3,7 +3,7 @@
 The Open License Video Dataset (OLiV) contains 47,026 five-second training clips
 sampled from 7,887 YouTube videos. This repository provides the manifests and
 tools to recreate the original clips or sample a new set. You supply the source
-MP4s. The [source descriptions](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/source_videos_description.csv) list
+MP4s. The [source descriptions](manifest/source_videos_description.csv) list
 the URL and YouTube format ID for each video.
 
 You can also generate smOLiV from the original clips. It contains six
@@ -69,9 +69,9 @@ uv run python verify_source_videos.py /path/to/sources &&
   uv run python recreate_clips.py /path/to/sources /path/to/oliv-clips
 ```
 
-The verifier compares each file with the [source checksums](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/source_video_checksums.csv)
+The verifier compares each file with the [source checksums](manifest/source_video_checksums.csv)
 and reports missing, unreadable or mismatched files. Once the sources pass,
-`recreate_clips.py` runs the [saved extraction commands](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/clip_commands.txt).
+`recreate_clips.py` runs the [saved extraction commands](manifest/clip_commands.txt).
 These already identify the clips retained by the temporal-complexity filter.
 Use `--dry-run` to print the commands and `--overwrite` to replace existing
 clips. By default, a conflicting filename stops the run before extraction.
@@ -143,7 +143,7 @@ The sampler uses the duration and resolution recorded in the source descriptions
 
 ### smOLiV frame selection and downsampling
 
-The [saved selections](https://github.com/InterDigitalInc/oliv/blob/security/check/0/manifest/smoliv_selections.csv) give six zero-based start
+The [saved selections](manifest/smoliv_selections.csv) give six zero-based start
 frames per clip. Each row identifies `clip<clip_index>_<video_id>.y4m`.
 Columns `start_0` and `start_1` hold the original two selections and `start_2`
 through `start_5` the four additional selections. Each sequence is written to
