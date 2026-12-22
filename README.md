@@ -9,6 +9,34 @@ the URL and YouTube format ID for each video.
 You can also generate smOLiV from the original clips. It contains six
 seven-frame sequences per clip, downsampled to 480×256.
 
+## Quick start
+
+Use Python 3.10 or later. To check the tools without any source videos,
+run the tests from the repository root with [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd src
+uv run --locked python -m unittest discover -s tests -v
+```
+
+The remaining examples run from `src/`. If you have the dependencies installed,
+you can replace `uv run python` with `python`.
+
+### Clip options and storage
+
+| What to generate | Inputs and tools | Output | Estimated output size |
+| --- | --- | --- | --- |
+| [Original OLiV clips](#recreating-the-original-clips) | 7,887 matching MP4s and `ffmpeg` | 47,026 five-second clips at 960×540 | 6.11 TB |
+| [smOLiV](#generating-smoliv) | Original OLiV clips and NumPy | 282,156 seven-frame sequences at 480×256 | 364 GB extra |
+| [A new sample](#sampling-a-new-set-of-training-clips) | The same MP4s, `ffmpeg` with `libx264` and `ffprobe` | Five-second clips at 960×540 that pass the complexity filter | 6.75 TB if all 51,622 candidates pass |
+
+Keeping both OLiV and smOLiV takes about **6.47 TB**. These estimates use the
+frame rates in the source descriptions and uncompressed 8-bit YUV 4:2:0
+pixels. Allow additional space for the source MP4s, file headers and temporary
+encodes when sampling.
+
+To try a smaller run, [start with one video](#recreating-clips-from-one-video).
+
 ## Dataset examples and complexity
 
 ![Contact sheet of representative OLiV frames arranged by spatial and temporal coding complexity](assets/oliv-contact-sheet.jpg)
@@ -29,11 +57,6 @@ Each link opens the video near the frame shown.
 
 </details>
 
-The MSU complexity scatter plot compares spatial and temporal coding complexity
-for OLiV, Vimeo90K triplets, and OpenVidHD.
-
-![MSU spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)
-
 ## Recreating clips from one video
 
 For a small test, use <https://youtube.com/watch?v=B5OHf79xu4I>. The source
@@ -42,20 +65,16 @@ descriptions list the video under `url` and the original encode under
 source directory. Verification checks the SHA-256 hash of the file, so even
 another encode of the same video will give a different checksum.
 
-Use Python 3.10 or later and `ffmpeg` for extraction. The examples below run
-from `src/` and use [uv](https://docs.astral.sh/uv/). You can also run the
-scripts directly with `python`. From the repository root, verify the source,
-then recreate its clips if the checksum matches.
+From `src/`, verify the source, then recreate its clips if the checksum matches.
 
 ```bash
-cd src
 uv run python verify_source_videos.py /path/to/sources --test B5OHf79xu4I &&
   uv run python recreate_clips.py /path/to/sources /path/to/test-clips --test B5OHf79xu4I
 ```
 
 The verifier reports `1 correct`. The output directory should then contain five
-files, `clip1_B5OHf79xu4I.y4m` through `clip5_B5OHf79xu4I.y4m`. Each is a
-960×540 training clip.
+960×540 clips, `clip1_B5OHf79xu4I.y4m` through `clip5_B5OHf79xu4I.y4m`
+(about 486 MB in total).
 
 ## Recreating the original clips
 
@@ -99,9 +118,10 @@ candidate fails the filter, the sampler removes any existing clip of that name.
 ## Generating smOLiV
 
 Start with the original 960×540 OLiV training Y4Ms. Each clip gives six
-seven-frame sequences at the source frame rate. A full run writes 282,156
-uncompressed Y4Ms (about 364 GB). The downsampler uses NumPy, which `uv run`
-installs as a project dependency.
+sequences of seven frames at the source frame rate, downsampled to 480×256.
+The full run needs about 364 GB in addition to the 6.11 TB for the original
+clips. The downsampler uses NumPy, which `uv run` installs as a project
+dependency.
 
 To generate smOLiV for the five clips from the one-video example, run
 
@@ -109,7 +129,7 @@ To generate smOLiV for the five clips from the one-video example, run
 uv run python recreate_smoliv.py /path/to/test-clips /path/to/test-smoliv --test B5OHf79xu4I
 ```
 
-This writes 30 files. For the full dataset, run
+This writes 30 files (about 39 MB in total). For the full dataset, run
 
 ```bash
 uv run python recreate_smoliv.py /path/to/oliv-clips /path/to/smoliv
@@ -117,6 +137,13 @@ uv run python recreate_smoliv.py /path/to/oliv-clips /path/to/smoliv
 
 Use `--dry-run` to list the frame windows and check for missing inputs or output
 conflicts. Use `--overwrite` to replace existing files.
+
+## Complexity comparison
+
+The MSU complexity scatter plot compares spatial and temporal coding complexity
+for OLiV, Vimeo90K triplets, and OpenVidHD.
+
+![MSU spatial and temporal coding complexity of OLiV, Vimeo90K triplets, and OpenVidHD](assets/oliv-msu-complexity.png)
 
 ## Reproducibility details
 
@@ -165,12 +192,6 @@ fresh target directory or use `--overwrite`.
 Use `--ffmpeg /path/to/ffmpeg` and, for sampling, `--ffprobe /path/to/ffprobe`
 to select executables. If your installation requires a container, provide
 executable wrapper scripts that forward all arguments with `"$@"`.
-
-Run the automated checks from `src/` with
-
-```bash
-uv run python -m unittest discover -s tests -v
-```
 
 ## Contributing
 
