@@ -1,0 +1,7 @@
+temp/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.mp4
+*.y4m

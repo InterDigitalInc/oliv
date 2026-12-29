@@ -1,0 +1,29 @@
+name: Report a tool bug
+description: Report an error or unexpected output when verifying, sampling, or recreating clips.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a problem with a specific source video, use **Report a video issue**.
+        Please remove private paths and credentials from examples and leave out video files.
+        For security vulnerabilities, follow the [private reporting instructions](https://github.com/InterDigitalInc/oliv/security/policy).
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include the command you ran and any relevant video or clip IDs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: Include the relevant error message or describe how the output differs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the OLiV commit or release, operating system, and relevant Python, FFmpeg or NumPy versions.

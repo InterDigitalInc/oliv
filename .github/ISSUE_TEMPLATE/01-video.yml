@@ -1,0 +1,55 @@
+name: Report a video issue
+description: Report an unavailable video, a license change, or a problem with a source file.
+title: "[Video] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [search existing issues](https://github.com/InterDigitalInc/oliv/issues?q=is%3Aissue) for the YouTube ID first.
+        If someone has already reported this problem, add your observation there.
+        Otherwise, include the ID in the issue title. Please leave video files and clips out of the report.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What happened?
+      options:
+        - The video is unavailable or access is restricted
+        - The license has changed or appears incompatible with OLiV
+        - The listed format is unavailable
+        - The source checksum does not match
+        - The source metadata is incorrect
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: video-id
+    attributes:
+      label: YouTube video ID
+      description: Enter the 11-character ID from the source manifest.
+      placeholder: B5OHf79xu4I
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Source URL
+      description: Copy the URL from `manifest/source_videos_description.csv`.
+      placeholder: https://youtube.com/watch?v=B5OHf79xu4I
+    validations:
+      required: true
+  - type: input
+    id: checked-on
+    attributes:
+      label: Date checked
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you see?
+      description: |
+        Include the exact YouTube message or license notice if available.
+        For a checksum mismatch, include the format ID and the expected and actual SHA-256 values.
+    validations:
+      required: true
